@@ -1,0 +1,67 @@
+<app-back />
+<div class="container-fluid py-4">
+  <div class="mb-4">
+    <h3 class="fw-bold mb-1">Editar curso</h3>
+    <p class="text-muted mb-0">Modifica la información del curso seleccionado.</p>
+  </div>
+  <div class="card border">
+    <div class="card-header bg-white py-3">
+      <h5 class="mb-0"><i class="bi bi-journal-gear me-2"></i>Información del curso</h5>
+    </div>
+    <div class="card-body">
+      <form [formGroup]="courseForm" (ngSubmit)="updateCourse()">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label for="id" class="form-label">ID</label>
+            <input id="id" type="text" class="form-control" formControlName="id" readonly>
+          </div>
+          <div class="col-md-6">
+            <label for="name" class="form-label">Nombre *</label>
+            <input id="name" type="text" class="form-control" formControlName="name">
+            @if (courseForm.get('name')?.touched && courseForm.get('name')?.invalid) {
+              <small class="text-danger">El nombre es obligatorio y debe tener máximo 100 caracteres.</small>
+            }
+          </div>
+          <div class="col-md-6">
+            <label for="credits" class="form-label">Créditos *</label>
+            <input id="credits" type="number" class="form-control" formControlName="credits">
+            @if (courseForm.get('credits')?.touched && courseForm.get('credits')?.invalid) {
+              <small class="text-danger">Ingresa entre 1 y 10 créditos.</small>
+            }
+          </div>
+          <div class="col-12">
+            <label for="description" class="form-label">Descripción *</label>
+            <textarea id="description" class="form-control" rows="3" formControlName="description"></textarea>
+            @if (courseForm.get('description')?.touched && courseForm.get('description')?.invalid) {
+              <small class="text-danger">La descripción es obligatoria.</small>
+            }
+          </div>
+          <div class="col-md-6">
+            <label for="semester" class="form-label">Semestre *</label>
+            <select id="semester" class="form-select" formControlName="semester">
+              @for (semester of semesters; track semester) {
+                <option [value]="semester">Semestre {{ semester }}</option>
+              }
+            </select>
+            @if (courseForm.get('semester')?.touched && courseForm.get('semester')?.invalid) {
+              <small class="text-danger">Selecciona un semestre entre 1 y 10.</small>
+            }
+          </div>
+          <div class="col-12">
+            <div class="form-check form-switch mt-2">
+              <input id="status" type="checkbox" class="form-check-input" formControlName="status">
+              <label for="status" class="form-check-label">Curso activo</label>
+            </div>
+          </div>
+        </div>
+        <hr class="my-4">
+        <div class="d-flex justify-content-end gap-2">
+          <button type="button" class="btn btn-outline-secondary" (click)="goToList()">Cancelar</button>
+          <button type="submit" class="btn btn-primary" [disabled]="courseForm.invalid">
+            <i class="bi bi-save me-2"></i>Actualizar curso
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
